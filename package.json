@@ -1,0 +1,8 @@
+{
+  "name": "quarry",
+  "private": true,
+  "workspaces": [
+    "web",
+    "infra"
+  ]
+}

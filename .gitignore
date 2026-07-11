@@ -1,0 +1,14 @@
+# Node
+node_modules/
+dist/
+
+# Infra
+cdk.out/
+
+# Secrets / local env
+.env
+.env.*
+
+# OS noise
+.DS_Store
+Thumbs.db

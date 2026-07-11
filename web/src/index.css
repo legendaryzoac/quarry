@@ -1,0 +1,116 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/jetbrains-mono';
+
+@theme {
+  --font-sans: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  /* Quarry surfaces: warm near-blacks (stone family) */
+  --color-ground: #0c0a09; /* page */
+  --color-panel: #161312; /* sidebar, cells */
+  --color-raised: #1e1a18; /* hover, inputs */
+  --color-edge: #2b2523; /* hairline borders */
+  --color-ink: #e7e5e4; /* primary text */
+  --color-ink-dim: #a8a29e; /* secondary text */
+  --color-ink-faint: #6b6560; /* muted text */
+
+  --color-accent: #f59e0b; /* amber — actions, focus */
+  --color-accent-soft: #b45309;
+
+  /* Type glyph hues (UI chrome only, never chart series) */
+  --color-t-num: #38bdf8;
+  --color-t-text: #a78bfa;
+  --color-t-date: #fbbf24;
+  --color-t-bool: #34d399;
+
+  /* Validated categorical chart series (dark) */
+  --color-s1: #3987e5;
+  --color-s2: #199e70;
+  --color-s3: #c98500;
+  --color-s4: #008300;
+  --color-s5: #9085e9;
+  --color-s6: #e66767;
+  --color-s7: #d55181;
+  --color-s8: #d95926;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overscroll-behavior: none;
+}
+
+/* Recessive scrollbars everywhere */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3f3835 transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #3f3835;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* CodeMirror chrome that Tailwind can't reach */
+.cm-editor {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  background: transparent;
+}
+.cm-editor.cm-focused {
+  outline: none;
+}
+.cm-editor .cm-content {
+  padding: 12px 4px;
+  caret-color: var(--color-accent);
+}
+.cm-editor .cm-cursor {
+  border-left-color: var(--color-accent);
+}
+.cm-editor .cm-selectionBackground,
+.cm-editor.cm-focused .cm-selectionBackground {
+  background: rgba(245, 158, 11, 0.16) !important;
+}
+.cm-editor .cm-activeLine {
+  background: transparent;
+}
+.cm-tooltip {
+  background: var(--color-raised) !important;
+  border: 1px solid var(--color-edge) !important;
+  color: var(--color-ink) !important;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.cm-tooltip-autocomplete ul li[aria-selected] {
+  background: rgba(245, 158, 11, 0.18) !important;
+  color: var(--color-ink) !important;
+}
+.cm-placeholder {
+  color: var(--color-ink-faint) !important;
+  font-style: italic;
+}
+
+/* Observable Plot dark chrome */
+.quarry-plot svg {
+  background: transparent !important;
+  font-family: var(--font-sans);
+}
+.quarry-plot [aria-label='tip'] {
+  font-family: var(--font-mono);
+}

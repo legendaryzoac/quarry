@@ -1,0 +1,8 @@
+{
+  "QuarrySite": {
+    "BucketName": "quarrysite-sitebucket397a1860-bdf8jekvamwr",
+    "DistributionId": "E342QYCUHH19UH",
+    "Url": "https://quarry.zackwithers.com",
+    "CiRoleArn": "arn:aws:iam::545628619410:role/quarry-github-deploy"
+  }
+}
